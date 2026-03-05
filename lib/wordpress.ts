@@ -452,6 +452,10 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
     { url: `${siteUrl}/blog`, changeFrequency: 'daily', priority: 0.8 },
     { url: `${siteUrl}/produits`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${siteUrl}/contact`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${siteUrl}/devis`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/notre-entreprise`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${siteUrl}/mentions-legales`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${siteUrl}/confidentialite`, changeFrequency: 'yearly', priority: 0.3 },
   ]
 
   const pageRoutes: SitemapEntry[] = pageSlugs

@@ -872,7 +872,7 @@ function DefaultTemplate({
                   {(() => {
                     const imgUrl = getImageUrl(acf['1menu1_cg1_image'])
                     return imgUrl ? (
-                      <img src={imgUrl} alt={acf['1menu1_cg1_title'] || 'Expertise'} className="w-full h-64 lg:h-72 object-cover rounded-2xl" />
+                      <Image src={imgUrl} alt={acf['1menu1_cg1_title'] || 'Expertise'} width={600} height={288} className="w-full h-64 lg:h-72 object-cover rounded-2xl" />
                     ) : (
                       <div className="w-full h-64 lg:h-72 bg-gray-300 rounded-2xl flex items-center justify-center">
                         <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image bloc 1 depuis WordPress</span>
@@ -904,7 +904,7 @@ function DefaultTemplate({
                   {(() => {
                     const imgUrl = getImageUrl(acf['1menu1_cg2_image'])
                     return imgUrl ? (
-                      <img src={imgUrl} alt={acf['1menu1_cg2_title'] || 'Qualité'} className="w-full h-64 lg:h-72 object-cover rounded-2xl" />
+                      <Image src={imgUrl} alt={acf['1menu1_cg2_title'] || 'Qualité'} width={600} height={288} className="w-full h-64 lg:h-72 object-cover rounded-2xl" />
                     ) : (
                       <div className="w-full h-64 lg:h-72 bg-gray-300 rounded-2xl flex items-center justify-center">
                         <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image bloc 2 depuis WordPress</span>
@@ -967,7 +967,7 @@ function DefaultTemplate({
                   >
                     <div className="flex-1">
                       {acf['1menu1_inte_card_image'] ? (
-                        <img src={acf['1menu1_inte_card_image']} alt={acf['1menu1_inte_card_title'] || ''} className="w-full h-64 lg:h-80 object-cover rounded-2xl mb-6" />
+                        <Image src={acf['1menu1_inte_card_image']} alt={acf['1menu1_inte_card_title'] || ''} width={600} height={320} className="w-full h-64 lg:h-80 object-cover rounded-2xl mb-6" />
                       ) : (
                         <div className="w-full h-64 lg:h-80 bg-gray-300 rounded-2xl mb-6 flex items-center justify-center">
                           <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image section 2 depuis WordPress</span>

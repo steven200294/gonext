@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 interface LeftContent {
   paragraphs?: string[]
   highlight?: { title?: string; subtitle?: string }
@@ -61,7 +63,7 @@ export default function TwoColumnSection({
   const RightColumn = () => (
     <div className="relative">
       {imgUrl ? (
-        <img src={imgUrl} alt={title || ''} className="w-full rounded-3xl shadow-2xl" />
+        <Image src={imgUrl} alt={title || ''} width={800} height={600} className="w-full rounded-3xl shadow-2xl" />
       ) : (
         <div className="w-full h-96 bg-gray-200 rounded-3xl shadow-2xl flex items-center justify-center">
           <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image</span>
