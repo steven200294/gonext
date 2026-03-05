@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       images: yoast?.og_image?.[0]?.url ? [{ url: yoast.og_image[0].url }] : undefined,
     },
     alternates: {
-      canonical: process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext.fr',
+      canonical: process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr',
     },
   }
 }

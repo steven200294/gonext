@@ -23,7 +23,7 @@ export async function generateMetadata({
   if (!page) return { title: 'Page introuvable' }
 
   const yoast = page.yoast_head_json
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext.fr'
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'
   const title = yoast?.title || page.title?.rendered || slug
 
   return {
@@ -68,7 +68,7 @@ export default async function WordPressPage({
   }
 
   // JSON-LD WebPage générique
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext.fr'
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',

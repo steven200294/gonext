@@ -443,7 +443,7 @@ export interface SitemapEntry {
 }
 
 export async function getSitemapEntries(): Promise<SitemapEntry[]> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext.fr'
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'
 
   const [pageSlugs, postSlugs] = await Promise.all([getAllPageSlugs(), getAllPostSlugs()])
 

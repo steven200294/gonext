@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* Configuration de la police Poppins */
+/* Configuration de la police Poppins (via next/font) */
 html, body {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins), 'Poppins', sans-serif;
 }
 
 * {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins), 'Poppins', sans-serif;
 }
 
 /* Style pour masquer la scrollbar du carrousel mobile */

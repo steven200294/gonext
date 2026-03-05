@@ -1,11 +1,19 @@
 import type { Metadata } from 'next'
+import { Poppins } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { ThemeProvider } from '@/components/ui/ThemeProvider'
 import { getHeaderSettings, getFooterSettings } from '@/lib/wordpress'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext.fr'
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-poppins',
+})
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -80,8 +88,76 @@ export default async function RootLayout({
 
 
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" className={poppins.variable} suppressHydrationWarning>
       <head>
+        {/* JSON-LD LocalBusiness — SEO local */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'LocalBusiness',
+              '@id': `${siteUrl}/#organization`,
+              name: 'GONEXT Security',
+              alternateName: 'Gonext Security',
+              url: siteUrl,
+              logo: `${siteUrl}/logo.png`,
+              image: `${siteUrl}/og-image.jpg`,
+              description:
+                "Expert en sécurité électronique à Aix-en-Provence. Alarme, vidéosurveillance, brouillard anti-intrusion, portiques antivols et contrôle d'accès.",
+              telephone: '+33975972647',
+              email: 'contact@gonextsecurity.fr',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: '10 avenue Alfred Capus',
+                addressLocality: 'Aix-en-Provence',
+                postalCode: '13090',
+                addressRegion: 'Provence-Alpes-Côte d\'Azur',
+                addressCountry: 'FR',
+              },
+              geo: {
+                '@type': 'GeoCoordinates',
+                latitude: 43.5263,
+                longitude: 5.4544,
+              },
+              openingHoursSpecification: [
+                {
+                  '@type': 'OpeningHoursSpecification',
+                  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                  opens: '08:00',
+                  closes: '19:00',
+                },
+              ],
+              areaServed: [
+                { '@type': 'City', name: 'Aix-en-Provence' },
+                { '@type': 'City', name: 'Marseille' },
+                { '@type': 'AdministrativeArea', name: 'Bouches-du-Rhône' },
+                { '@type': 'AdministrativeArea', name: 'Provence-Alpes-Côte d\'Azur' },
+              ],
+              sameAs: [
+                'https://www.facebook.com/GONEXTSECURITE/',
+                'https://www.instagram.com/gonextsecurity/',
+                'https://fr.linkedin.com/company/gonext-security',
+              ],
+              priceRange: '€€',
+              currenciesAccepted: 'EUR',
+              paymentAccepted: 'Cash, Credit Card, Bank Transfer',
+              hasOfferCatalog: {
+                '@type': 'OfferCatalog',
+                name: 'Services de sécurité électronique',
+                itemListElement: [
+                  { '@type': 'Offer', itemOffered: { '@type': 'Service', name: "Système d'alarme" } },
+                  { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Vidéosurveillance' } },
+                  { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Brouillard anti-intrusion' } },
+                  { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Portiques antivols' } },
+                  { '@type': 'Offer', itemOffered: { '@type': 'Service', name: "Contrôle d'accès" } },
+                  { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Télésurveillance' } },
+                ],
+              },
+            }),
+          }}
+        />
+
         {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
@@ -98,10 +174,7 @@ export default async function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content="#F28400" />
 
-        {/* Fonts */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+        {/* Boxicons (icons) */}
         <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
 
 

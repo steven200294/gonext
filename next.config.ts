@@ -51,7 +51,7 @@ const nextConfig: NextConfig = {
   // Variables d'environnement exposées côté client
   env: {
     NEXT_PUBLIC_SITE_NAME: 'GONEXT Security',
-    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext.fr',
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr',
   },
 
   // Headers de sécurité

@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   const yoast = post.yoast_head_json
   const featuredImage = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext.fr'
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'
 
   return {
     title: yoast?.title || post.title.rendered,
@@ -163,7 +163,7 @@ export default async function BlogPostPage({
     publisher: {
       '@type': 'Organization',
       name: 'GONEXT Security',
-      url: process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext.fr',
+      url: process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr',
     },
     image: featuredMedia?.source_url,
     description: post.excerpt.rendered.replace(/<[^>]*>/g, '').trim(),

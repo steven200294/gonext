@@ -101,7 +101,7 @@ export default function ReviewsSection() {
         <style>{`
           @keyframes reviews-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
           .reviews-section .reviews-scroll-container { overflow: hidden; white-space: nowrap; }
-          .reviews-section .reviews-scroll-track { display: flex; animation: reviews-scroll 80s linear infinite; gap: 3rem; }
+          .reviews-section .reviews-scroll-track { display: flex; animation: reviews-scroll 30s linear infinite; gap: 3rem; }
           @media (max-width: 768px) { .reviews-section .reviews-scroll-track { gap: 1.5rem; } }
           @media (max-width: 480px) { .reviews-section .reviews-scroll-track { gap: 1rem; } }
           .reviews-section .reviews-scroll-track:hover { animation-play-state: paused; }

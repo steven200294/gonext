@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Politique de confidentialité — GONEXT Security',
+  title: 'Politique de confidentialité',
   description: 'Politique de confidentialité et protection des données personnelles de GONEXT Security.',
   alternates: {
     canonical: `${process.env.NEXT_PUBLIC_SITE_URL}/confidentialite`,
@@ -47,8 +47,8 @@ export default function ConfidentialitePage() {
             <p className="text-gray-600">
               Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de rectification,
               d&apos;effacement et d&apos;opposition. Pour exercer ces droits, contactez-nous à{' '}
-              <a href="mailto:contact@gonext.fr" className="text-orange-500 hover:underline">
-                contact@gonext.fr
+              <a href="mailto:contact@gonextsecurity.fr" className="text-orange-500 hover:underline">
+                contact@gonextsecurity.fr
               </a>
               .
             </p>
@@ -66,8 +66,8 @@ export default function ConfidentialitePage() {
             <h2 className="text-xl font-bold text-gray-900 mb-3">6. Contact DPO</h2>
             <p className="text-gray-600">
               Pour toute question relative à la protection de vos données, contactez-nous par email à{' '}
-              <a href="mailto:contact@gonext.fr" className="text-orange-500 hover:underline">
-                contact@gonext.fr
+              <a href="mailto:contact@gonextsecurity.fr" className="text-orange-500 hover:underline">
+                contact@gonextsecurity.fr
               </a>
               .
             </p>

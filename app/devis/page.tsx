@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import DevisWizard from './DevisWizard'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext.fr'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'
 
 export const metadata: Metadata = {
   title: 'Devis en ligne — Simulation gratuite',

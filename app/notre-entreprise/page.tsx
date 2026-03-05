@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Notre Entreprise — GONEXT Security',
+  title: 'Notre Entreprise',
   description:
     "Gonext Security, entreprise spécialisée dans la sécurité électronique à Aix-en-Provence. Découvrez notre histoire, nos valeurs et notre équipe d'experts certifiés.",
   alternates: {
@@ -42,9 +42,41 @@ const reasons = [
   'Télésurveillance certifiée APSAD P3 et P5',
 ]
 
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'GONEXT Security',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr',
+  logo: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'}/logo.png`,
+  description:
+    "Entreprise spécialisée dans la sécurité électronique à Aix-en-Provence : alarme, vidéosurveillance, contrôle d'accès, portiques antivols et brouillard anti-intrusion.",
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '10 avenue Alfred Capus',
+    addressLocality: 'Aix-en-Provence',
+    postalCode: '13090',
+    addressCountry: 'FR',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+33-4-65-26-00-14',
+    contactType: 'customer service',
+    availableLanguage: 'French',
+  },
+  sameAs: [
+    'https://www.facebook.com/GONEXTSECURITE/',
+    'https://www.instagram.com/gonextsecurity/',
+    'https://fr.linkedin.com/company/gonext-security',
+  ],
+}
+
 export default function NotreEntreprisePage() {
   return (
     <div className="pt-32 min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* En-tête */}
         <div className="text-center mb-16">
