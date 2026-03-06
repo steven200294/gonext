@@ -104,6 +104,13 @@ const nextConfig: NextConfig = {
   // Redirections pour garder les anciens liens
   async redirects() {
     return [
+      // Redirect 301 nos-offres → www (consolidation SEO)
+      {
+                source: '/:path*',
+                has: [{ type: 'host', value: 'nos-offres.gonext-security.fr' }],
+                destination: 'https://www.gonext-security.fr/:path*',
+                permanent: true,
+      },
       {
         source: '/debug-pages',
         destination: '/',
@@ -128,3 +135,4 @@ const nextConfig: NextConfig = {
 }
 
 export default nextConfig
+
