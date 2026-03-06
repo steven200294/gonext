@@ -443,7 +443,7 @@ export interface SitemapEntry {
 }
 
 export async function getSitemapEntries(): Promise<SitemapEntry[]> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.gonext-security.fr'
 
   const [pageSlugs, postSlugs] = await Promise.all([getAllPageSlugs(), getAllPostSlugs()])
 
@@ -459,7 +459,7 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
   ]
 
   const pageRoutes: SitemapEntry[] = pageSlugs
-    .filter((s) => !['accueil', 'homepage', 'sample-page'].includes(s))
+    .filter((s) => !['accueil', 'homepage', 'sample-page', 'footer', 'header-settings', 'par-profil-client', 'clients', 'page-dynamiquetrois', 'catalogue', 'nos-partenaires', 'solutions', 'nos-solutions', 'alarme-intrusion-2', 'alarmes-nfa2p-2', 'centrale-radio-hybridegamme-pro', 'securite-electronique-alarmes-videosurveillance-contole-acces'].includes(s))
     .map((slug) => ({
       url: `${siteUrl}/${slug}`,
       changeFrequency: 'weekly' as const,
