@@ -1,0 +1,160 @@
+{
+  "sections": [
+    {
+      "section_title": "ALARMES",
+      "sub_sections": [
+        {
+          "sub_section_title": "Centrale Alarme sans fil, radio",
+          "products": [
+            {
+              "title": "AJAX Hub 2 (4G) Blanc",
+              "sku": "AJ-HUB2-4G-W",
+              "excerpt": "Centrale de sécurité sans fil avec vérification visuelle",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/ajax-hub2-4g-blanc.webp",
+                "alt": "AJAX Hub 2 (4G) Blanc"
+              }
+            },
+            {
+              "title": "Centrale d'Alarme Intelligente IP + 4G (Série F1)",
+              "sku": "VESTA-047",
+              "excerpt": "Le hub ultra-polyvalent avec technologie F1 et connectivité 4G",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/vesta-f1-centrale.webp",
+                "alt": "Centrale d'Alarme Intelligente IP + 4G (Série F1)"
+              }
+            },
+            {
+              "title": "Centrale d'alarme ATRAL TwinBand® (DL 360AX / 330AX)",
+              "sku": "ATR-DL360AX-330AX",
+              "excerpt": "La haute sécurité sans fil certifiée NF&A2P",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/atral-twinband-dl360ax.webp",
+                "alt": "Centrale d'alarme ATRAL TwinBand®"
+              }
+            },
+            {
+              "title": "VESTA-068N – Centrale Autonome 4G LTE (BOGP)",
+              "sku": "VESTA-068N",
+              "excerpt": "Sécurité et domotique 100% sans fil pour sites isolés",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/vesta-068n-bogp.webp",
+                "alt": "VESTA-068N – Centrale Autonome 4G LTE"
+              }
+            },
+            {
+              "title": "AJAX Hub BP Jeweller",
+              "sku": "AJ-HUB-BP-W",
+              "excerpt": "Centrale de sécurité 100% autonome sur batterie",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/ajax-hub-bp-jeweller.webp",
+                "alt": "AJAX Hub BP Jeweller"
+              }
+            },
+            {
+              "title": "RISCO Agility 4 – Centrale Sans Fil Multi-connectée",
+              "sku": "RISCO-AG-4-NFA2P",
+              "excerpt": "La sécurité intelligente avec vérification visuelle certifiée NF&A2P",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/risco-agility4.webp",
+                "alt": "RISCO Agility 4"
+              }
+            },
+            {
+              "title": "AJAX Hub 2 (4G) Noir",
+              "sku": "AJ-HUB2-4G-B",
+              "excerpt": "Centrale de sécurité sans fil avec vérification visuelle",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/ajax-hub2-4g-noir.webp",
+                "alt": "AJAX Hub 2 (4G) Noir"
+              }
+            },
+            {
+              "title": "Centrale VESTA QallMax (Écran 7\")",
+              "sku": "VESTA-425",
+              "excerpt": "Hub de sécurité intelligent avec IA et caméra 5MP intégrée",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/vesta-qallmax.webp",
+                "alt": "Centrale VESTA QallMax"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "VIDEOSURVEILLANCE",
+      "sub_sections": [
+        {
+          "sub_section_title": "Enregistreur Vidéo",
+          "products": [
+            {
+              "title": "Ajax NVR 8 Canaux (Noir)",
+              "sku": "AJ-NVR108-HAC-B",
+              "excerpt": "Enregistreur réseau haute performance avec technologie JetSparrow",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/ajax-nvr-8ch-noir.webp",
+                "alt": "Ajax NVR 8 Canaux"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "GENERATEUR DE BROUILLARD",
+      "sub_sections": [
+        {
+          "sub_section_title": "Générateur de brouillard résidentiel",
+          "products": [
+            {
+              "title": "Générateur de Brouillard de Sécurité - Density 390",
+              "sku": "DENSITY-390",
+              "excerpt": "Protection active instantanée contre le vol",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/density-390.webp",
+                "alt": "Générateur de Brouillard Density 390"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "Portiques antivol",
+      "sub_sections": [
+        {
+          "sub_section_title": "Portiques antivol RF",
+          "products": [
+            {
+              "title": "Portiques RF Checkpoint, Gamme Evolve (G20 / G30 / G35 – Plexi & ABS)",
+              "sku": "EVOLVE-RF-G20",
+              "excerpt": "Portiques antivols RF 8,2 MHz, design plexiglas ou ABS, pour tous types de commerces",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/checkpoint-evolve-rf.webp",
+                "alt": "Portiques RF Checkpoint Gamme Evolve"
+              }
+            },
+            {
+              "title": "Portiques RF haute performance pour commerces et points de vente",
+              "excerpt": "Des portiques discrets et efficaces pour réduire la démarque inconnue",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/portiques-rf-hp.webp",
+                "alt": "Portiques RF haute performance"
+              }
+            },
+            {
+              "title": "Portiques Crystal RF haute transparence pour commerces",
+              "excerpt": "Design premium, détection RF stable et intégration discrète",
+              "image": {
+                "url": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/catalogue/portiques-crystal-rf.webp",
+                "alt": "Portiques Crystal RF"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updated_at": "2026-11-19"
+}

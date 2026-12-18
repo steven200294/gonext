@@ -6,6 +6,7 @@
  */
 
 import Image from 'next/image'
+import customLoader from '@/lib/image-loader'
 
 interface Partner {
   name: string
@@ -29,6 +30,7 @@ function LogoCard({ partner }: { partner: Partner }) {
           height={75}
           className="object-contain"
           style={{ maxWidth: '100%', maxHeight: '100%' }}
+          loader={partner.logo.startsWith('/') ? undefined : customLoader}
         />
       ) : (
         <span style={{ color: '#6b7280', fontWeight: 'bold', fontSize: '0.875rem', textAlign: 'center', padding: '0 0.5rem' }}>

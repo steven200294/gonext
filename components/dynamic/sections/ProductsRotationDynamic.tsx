@@ -10,7 +10,8 @@ import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
-import type { CatalogSection, CatalogProduct } from '@/lib/wordpress'
+import customLoader from '@/lib/image-loader'
+import type { CatalogSection, CatalogProduct } from '@/lib/content'
 import { useTheme } from '@/components/ui/ThemeProvider'
 
 // ─── Mots-clés par catégorie ──────────────────────────────────────────────────
@@ -179,6 +180,7 @@ export default function ProductsRotationDynamic({
                   fill
                   className="object-contain p-3"
                   sizes="(max-width: 768px) 100vw, 400px"
+                  loader={(active.image?.url || active.product_image?.url || '').startsWith('/') ? undefined : customLoader}
                 />
               </div>
             )}
@@ -257,6 +259,7 @@ export default function ProductsRotationDynamic({
                     alt={selectedProduct.image?.alt || selectedProduct.product_image?.alt || selectedProduct.title || selectedProduct.product_title || ''}
                     fill
                     className="object-contain p-3"
+                    loader={(selectedProduct.image?.url || selectedProduct.product_image?.url || '').startsWith('/') ? undefined : customLoader}
                   />
                 </div>
               )}

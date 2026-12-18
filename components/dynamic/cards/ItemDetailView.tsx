@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import customLoader from '@/lib/image-loader'
 
 interface DetailItem {
   detailTitle?: string
@@ -38,6 +39,7 @@ export default function ItemDetailView({ item, itemKey }: ItemDetailViewProps) {
               fill
               className="object-contain rounded-xl"
               sizes="(max-width: 1024px) 100vw, 50vw"
+              loader={item.largeImage.url.startsWith('/') ? undefined : customLoader}
             />
           </div>
         ) : (

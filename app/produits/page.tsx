@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
-import { getCatalog } from '@/lib/wordpress'
+import { getCatalog } from '@/lib/content'
 import ProductsClient from './ProductsClient'
 
-// Force dynamic rendering (WordPress API may not be available at build time)
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Catalogue produits — Alarme, Vidéosurveillance, Contrôle d\'accès',

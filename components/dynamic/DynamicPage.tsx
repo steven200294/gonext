@@ -2,7 +2,7 @@
 
 /**
  * components/dynamic/DynamicPage.tsx
- * Rendu client des pages WordPress dynamiques.
+ * Rendu client des pages dynamiques.
  * Data fetching → server component app/[slug]/page.tsx
  * Templates fidèles à l'original Vite.
  */
@@ -10,9 +10,10 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import customLoader from '@/lib/image-loader'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from '@/components/ui/ThemeProvider'
-import type { WPPage, CatalogSection, CatalogProduct } from '@/lib/wordpress'
+import type { SitePage, CatalogSection, CatalogProduct } from '@/lib/content'
 import { buildPackItems, buildPeripheriques, buildConnexionMaison } from '@/lib/solutionsDataBuilder'
 import SelectableCard from '@/components/dynamic/cards/SelectableCard'
 import ItemDetailView from '@/components/dynamic/cards/ItemDetailView'
@@ -27,9 +28,13 @@ import CallToAction from '@/components/dynamic/sections/CallToAction'
 import ProductsRotationDynamic from '@/components/dynamic/sections/ProductsRotationDynamic'
 
 interface DynamicPageProps {
-  pageData: WPPage
+  pageData: SitePage
   slug: string
   catalogSections?: CatalogSection[]
+}
+
+function extLoader(src: string | undefined) {
+  return src && !src.startsWith('/') ? customLoader : undefined
 }
 
 // ============================================================
@@ -79,6 +84,7 @@ function ProductCard({
             fill
             className="object-contain p-4"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            loader={extLoader(product.image?.url || product.product_image?.url)}
           />
         </div>
       )}
@@ -170,6 +176,7 @@ function ProductModal({
               alt={product.image?.alt || product.product_image?.alt || product.title || product.product_title || ""}
               fill
               className="object-contain p-4"
+              loader={extLoader(product.image?.url || product.product_image?.url)}
             />
           </div>
         )}
@@ -206,7 +213,7 @@ function ProductModal({
 // ============================================================
 // Template Catalogue (fidèle à CatalogTemplate.jsx)
 // ============================================================
-function CatalogTemplate({ pageData, isDark }: { pageData: WPPage; isDark: boolean }) {
+function CatalogTemplate({ pageData, isDark }: { pageData: SitePage; isDark: boolean }) {
   const [activeTabsBySections, setActiveTabsBySections] = useState<Record<number, number>>({})
   const [selectedProduct, setSelectedProduct] = useState<CatalogProduct | null>(null)
 
@@ -368,7 +375,7 @@ function DefaultTemplate({
   slug,
   catalogSections = [],
 }: {
-  pageData: WPPage
+  pageData: SitePage
   isDark: boolean
   slug: string
   catalogSections?: CatalogSection[]
@@ -581,7 +588,7 @@ function DefaultTemplate({
                     />
                   ) : (
                     <div className="w-full h-64 lg:h-80 bg-gray-300 rounded-2xl flex items-center justify-center">
-                      <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image à charger depuis WordPress</span>
+                      <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image non disponible</span>
                     </div>
                   )}
                 </div>
@@ -716,7 +723,7 @@ function DefaultTemplate({
                     />
                   ) : (
                     <div className="w-full h-80 bg-gray-300 rounded-3xl shadow-2xl flex items-center justify-center">
-                      <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image fonctionnement depuis WordPress</span>
+                      <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image non disponible</span>
                     </div>
                   )}
                   <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-gonext-orange rounded-3xl flex items-center justify-center shadow-xl">
@@ -872,10 +879,10 @@ function DefaultTemplate({
                   {(() => {
                     const imgUrl = getImageUrl(acf['1menu1_cg1_image'])
                     return imgUrl ? (
-                      <Image src={imgUrl} alt={acf['1menu1_cg1_title'] || 'Expertise'} width={600} height={288} className="w-full h-64 lg:h-72 object-cover rounded-2xl" />
+                      <Image src={imgUrl} alt={acf['1menu1_cg1_title'] || 'Expertise'} width={600} height={288} className="w-full h-64 lg:h-72 object-cover rounded-2xl" loader={extLoader(imgUrl)} />
                     ) : (
                       <div className="w-full h-64 lg:h-72 bg-gray-300 rounded-2xl flex items-center justify-center">
-                        <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image bloc 1 depuis WordPress</span>
+                        <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image non disponible</span>
                       </div>
                     )
                   })()}
@@ -904,10 +911,10 @@ function DefaultTemplate({
                   {(() => {
                     const imgUrl = getImageUrl(acf['1menu1_cg2_image'])
                     return imgUrl ? (
-                      <Image src={imgUrl} alt={acf['1menu1_cg2_title'] || 'Qualité'} width={600} height={288} className="w-full h-64 lg:h-72 object-cover rounded-2xl" />
+                      <Image src={imgUrl} alt={acf['1menu1_cg2_title'] || 'Qualité'} width={600} height={288} className="w-full h-64 lg:h-72 object-cover rounded-2xl" loader={extLoader(imgUrl)} />
                     ) : (
                       <div className="w-full h-64 lg:h-72 bg-gray-300 rounded-2xl flex items-center justify-center">
-                        <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image bloc 2 depuis WordPress</span>
+                        <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image non disponible</span>
                       </div>
                     )
                   })()}
@@ -967,10 +974,10 @@ function DefaultTemplate({
                   >
                     <div className="flex-1">
                       {acf['1menu1_inte_card_image'] ? (
-                        <Image src={acf['1menu1_inte_card_image']} alt={acf['1menu1_inte_card_title'] || ''} width={600} height={320} className="w-full h-64 lg:h-80 object-cover rounded-2xl mb-6" />
+                        <Image src={acf['1menu1_inte_card_image']} alt={acf['1menu1_inte_card_title'] || ''} width={600} height={320} className="w-full h-64 lg:h-80 object-cover rounded-2xl mb-6" loader={extLoader(acf['1menu1_inte_card_image'])} />
                       ) : (
                         <div className="w-full h-64 lg:h-80 bg-gray-300 rounded-2xl mb-6 flex items-center justify-center">
-                          <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image section 2 depuis WordPress</span>
+                          <span className={isDark ? 'text-gray-600' : 'text-gray-500'}>Image non disponible</span>
                         </div>
                       )}
                     </div>
@@ -1030,7 +1037,7 @@ function DefaultTemplate({
         </div>
       </section>
 
-      {/* Contenu WordPress natif */}
+      {/* Contenu HTML natif */}
       {pageData.content?.rendered && (
         <section className="py-12">
           <div className="container mx-auto px-6">
@@ -1048,7 +1055,7 @@ function DefaultTemplate({
 // ============================================================
 // Template HeroSection (fidèle à HeroSectionTemplate.jsx)
 // ============================================================
-function HeroSectionTemplate({ pageData, isDark }: { pageData: WPPage; isDark: boolean }) {
+function HeroSectionTemplate({ pageData, isDark }: { pageData: SitePage; isDark: boolean }) {
   const acf = (pageData.acf || {}) as Record<string, any>
 
   const parseCategories = (text: string): string[] => {
@@ -1133,6 +1140,7 @@ function HeroSectionTemplate({ pageData, isDark }: { pageData: WPPage; isDark: b
                     width={acf.hero_image.width || 800}
                     height={acf.hero_image.height || 600}
                     className="w-full h-auto object-cover"
+                    loader={extLoader(acf.hero_image.url)}
                   />
                 </div>
               ) : (
@@ -1162,7 +1170,7 @@ function HeroSectionTemplate({ pageData, isDark }: { pageData: WPPage; isDark: b
 // ============================================================
 // Template Système Alarme (fidèle à SystemeAlarmeTemplate.jsx)
 // ============================================================
-function SystemeAlarmeTemplate({ pageData, isDark }: { pageData: WPPage; isDark: boolean }) {
+function SystemeAlarmeTemplate({ pageData, isDark }: { pageData: SitePage; isDark: boolean }) {
   const acf = (pageData.acf || {}) as Record<string, any>
 
   const getImgUrl = (field: any): string | undefined => {
@@ -1239,6 +1247,7 @@ function SystemeAlarmeTemplate({ pageData, isDark }: { pageData: WPPage; isDark:
               alt={getImgAlt(acf.hero_background_image, 'Background')}
               fill
               className="object-cover"
+              loader={extLoader(getImgUrl(acf.hero_background_image))}
             />
             <div className={`absolute inset-0 ${isDark ? 'bg-slate-900/80' : 'bg-white/80'}`} />
           </div>
@@ -1321,6 +1330,7 @@ function SystemeAlarmeTemplate({ pageData, isDark }: { pageData: WPPage; isDark:
                       alt={getImgAlt(acf.bento1_main_image, "Système d'alarme")}
                       fill
                       className="object-cover"
+                      loader={extLoader(getImgUrl(acf.bento1_main_image))}
                     />
                   </div>
                 )}
@@ -1377,7 +1387,7 @@ function SystemeAlarmeTemplate({ pageData, isDark }: { pageData: WPPage; isDark:
           <CardAlt className="lg:col-span-2 flex items-center justify-center">
             {acf.expertise_image && (
               <div className="relative w-full h-64 rounded-2xl overflow-hidden">
-                <Image src={getImgUrl(acf.expertise_image) || ''} alt={getImgAlt(acf.expertise_image, "Gonext Security")} fill className="object-cover" />
+                <Image src={getImgUrl(acf.expertise_image) || ''} alt={getImgAlt(acf.expertise_image, "Gonext Security")} fill className="object-cover" loader={extLoader(getImgUrl(acf.expertise_image))} />
               </div>
             )}
           </CardAlt>
@@ -1495,7 +1505,7 @@ function SystemeAlarmeTemplate({ pageData, isDark }: { pageData: WPPage; isDark:
                 {s.imgLeft && s.img && (
                   <div className={`rounded-3xl p-8 shadow-xl flex items-center justify-center ${isDark ? 'bg-slate-800 border border-slate-700' : 'bg-white border border-gray-200'}`}>
                     <div className="relative w-full h-80 rounded-2xl overflow-hidden">
-                      <Image src={getImgUrl(s.img) || ''} alt={getImgAlt(s.img, s.title || '')} fill className="object-cover" />
+                      <Image src={getImgUrl(s.img) || ''} alt={getImgAlt(s.img, s.title || '')} fill className="object-cover" loader={extLoader(getImgUrl(s.img))} />
                     </div>
                   </div>
                 )}
@@ -1534,7 +1544,7 @@ function SystemeAlarmeTemplate({ pageData, isDark }: { pageData: WPPage; isDark:
                 {!s.imgLeft && s.img && (
                   <div className={`rounded-3xl p-8 shadow-xl flex items-center justify-center ${isDark ? 'bg-slate-800 border border-slate-700' : 'bg-white border border-gray-200'}`}>
                     <div className="relative w-full h-64 lg:h-80 rounded-2xl overflow-hidden">
-                      <Image src={getImgUrl(s.img) || ''} alt={getImgAlt(s.img, s.title || '')} fill className="object-cover" />
+                      <Image src={getImgUrl(s.img) || ''} alt={getImgAlt(s.img, s.title || '')} fill className="object-cover" loader={extLoader(getImgUrl(s.img))} />
                     </div>
                   </div>
                 )}
@@ -1562,7 +1572,7 @@ function SystemeAlarmeTemplate({ pageData, isDark }: { pageData: WPPage; isDark:
 // ============================================================
 // Template Solutions (fidèle à SolutionsTemplate.jsx)
 // ============================================================
-function SolutionsTemplate({ pageData, isDark }: { pageData: WPPage; isDark: boolean }) {
+function SolutionsTemplate({ pageData, isDark }: { pageData: SitePage; isDark: boolean }) {
   const acf = (pageData.acf || {}) as Record<string, any>
   const [selectedPackItem, setSelectedPackItem] = useState(0)
   const [selectedPeripherique, setSelectedPeripherique] = useState(0)
@@ -1615,6 +1625,7 @@ function SolutionsTemplate({ pageData, isDark }: { pageData: WPPage; isDark: boo
                     fill
                     className="object-cover rounded-2xl"
                     sizes="(max-width: 1024px) 100vw, 50vw"
+                    loader={extLoader(acf.hero_image.url)}
                   />
                 </div>
               ) : (
@@ -1738,7 +1749,7 @@ function SolutionsTemplate({ pageData, isDark }: { pageData: WPPage; isDark: boo
 // ============================================================
 // Template Télésurveillance (fidèle à TelesurveillanceTemplate.jsx)
 // ============================================================
-function TelesurveillanceTemplate({ pageData, isDark }: { pageData: WPPage; isDark: boolean }) {
+function TelesurveillanceTemplate({ pageData, isDark }: { pageData: SitePage; isDark: boolean }) {
   const acf = (pageData.acf || {}) as Record<string, any>
 
   return (
@@ -1875,15 +1886,35 @@ function TelesurveillanceTemplate({ pageData, isDark }: { pageData: WPPage; isDa
 }
 
 // ============================================================
+// Template contenu pré-rendu (pages sans données ACF)
+// ============================================================
+function PreRenderedTemplate({ pageData, isDark }: { pageData: SitePage; isDark: boolean }) {
+  return (
+    <div className={`min-h-screen ${isDark ? 'bg-slate-900' : 'bg-gray-50'}`}>
+      {pageData.content?.rendered && (
+        <div
+          dangerouslySetInnerHTML={{ __html: pageData.content.rendered }}
+        />
+      )}
+    </div>
+  )
+}
+
+// ============================================================
 // Composant principal — sélection du template
 // ============================================================
 export default function DynamicPage({ pageData, slug, catalogSections = [] }: DynamicPageProps) {
   const { isDark } = useTheme()
   const templateType = pageData.template_type
   const acf = (pageData.acf || {}) as Record<string, unknown>
+  const hasAcfData = acf && Object.keys(acf).some(k => k !== 'catalog_sections')
 
   if (templateType === 'catalog' || acf.catalog_sections) {
     return <CatalogTemplate pageData={pageData} isDark={isDark} />
+  }
+
+  if (!hasAcfData && pageData.content?.rendered) {
+    return <PreRenderedTemplate pageData={pageData} isDark={isDark} />
   }
 
   if (templateType === 'solutions') {

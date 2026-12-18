@@ -4,9 +4,21 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Notre Entreprise',
   description:
-    "Gonext Security, entreprise spécialisée dans la sécurité électronique à Aix-en-Provence. Découvrez notre histoire, nos valeurs et notre équipe d'experts certifiés.",
+    "GONEXT Security, spécialiste en sécurité électronique à Aix-en-Provence. Notre histoire, nos valeurs et notre équipe d'experts certifiés.",
   alternates: {
     canonical: `${process.env.NEXT_PUBLIC_SITE_URL}/notre-entreprise`,
+  },
+  openGraph: {
+    title: 'Notre Entreprise | GONEXT Security',
+    description: "GONEXT Security, spécialiste en sécurité électronique à Aix-en-Provence. Notre histoire et nos valeurs.",
+    url: `${process.env.NEXT_PUBLIC_SITE_URL}/notre-entreprise`,
+    type: 'website',
+    images: [{
+      url: `${process.env.NEXT_PUBLIC_SITE_URL}/images/gonext-security-expert-protection-electronique.jpg`,
+      width: 1200,
+      height: 630,
+      alt: 'GONEXT Security - Notre entreprise',
+    }],
   },
 }
 
@@ -47,7 +59,7 @@ const organizationJsonLd = {
   '@type': 'Organization',
   name: 'GONEXT Security',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr',
-  logo: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'}/logo.png`,
+  logo: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'}/images/logo-gonext-security.png`,
   description:
     "Entreprise spécialisée dans la sécurité électronique à Aix-en-Provence : alarme, vidéosurveillance, contrôle d'accès, portiques antivols et brouillard anti-intrusion.",
   address: {

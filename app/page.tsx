@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { getHomepage, getPartners, getPosts, getCatalog } from '@/lib/wordpress'
+import { getHomepage, getPartners, getPosts, getCatalog } from '@/lib/content'
 import Hero from '@/components/sections/Hero'
 import Features from '@/components/sections/Features'
 import Statistics from '@/components/sections/Statistics'
@@ -11,25 +11,34 @@ import FAQ from '@/components/sections/FAQ'
 import ReviewsSection from '@/components/sections/ReviewsSection'
 import News from '@/components/sections/News'
 
-// Force dynamic rendering (WordPress API may not be available at build time)
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 // ============================================================
 // SEO — Métadonnées de la homepage
 // ============================================================
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getHomepage()
-  const yoast = data?.yoast_head_json
+  const pageSeo = data?.seo
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'
 
   return {
-    title: yoast?.title || 'GONEXT Security — Expert en protection électronique',
+    title: pageSeo?.title || 'GONEXT Security — Expert en protection électronique',
     description:
-      yoast?.description ||
+      pageSeo?.description ||
       "Alarme, vidéosurveillance, brouillard anti-intrusion, portiques antivols et contrôle d'accès. Solutions de sécurité pour maisons, commerces, entrepôts et chantiers.",
     openGraph: {
-      title: yoast?.og_title || 'GONEXT Security — Expert en protection électronique',
-      description: yoast?.og_description,
-      images: yoast?.og_image?.[0]?.url ? [{ url: yoast.og_image[0].url }] : undefined,
+      title: pageSeo?.og_title || 'GONEXT Security — Expert en protection électronique',
+      description: pageSeo?.og_description || "Alarme, vidéosurveillance, brouillard anti-intrusion, portiques antivols et contrôle d'accès.",
+      url: baseUrl,
+      type: 'website',
+      images: pageSeo?.og_image?.[0]?.url
+        ? [{ url: pageSeo.og_image[0].url }]
+        : [{
+            url: `${baseUrl}/images/gonext-security-expert-protection-electronique.jpg`,
+            width: 1200,
+            height: 630,
+            alt: 'GONEXT Security - Expert en protection électronique à Aix-en-Provence',
+          }],
     },
     alternates: {
       canonical: process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr',
@@ -49,7 +58,7 @@ export default async function HomePage() {
   ])
   const acf = data?.acf as Record<string, string> | undefined
 
-  // Normalise les partenaires WordPress vers le format attendu par le composant
+  // Normalise les partenaires vers le format attendu par le composant
   const partners = ((rawPartners ?? []) as Array<Record<string, string>>).map((p) => ({
     name: p.name || p.partner_name || '',
     logo: p.logo || p.partner_logo || '',
@@ -170,8 +179,32 @@ export default async function HomePage() {
     })),
   }))
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'
+  const webSiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'GONEXT Security',
+    url: siteUrl,
+    description:
+      "Expert en sécurité électronique à Aix-en-Provence : alarme intrusion, vidéosurveillance, portiques antivols, contrôle d'accès et télésurveillance.",
+    publisher: {
+      '@type': 'Organization',
+      name: 'GONEXT Security',
+      url: siteUrl,
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteUrl}/blog?s={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  }
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
+      />
       <Hero {...heroData} />
       <Features servicesData={featuresData} />
       <Statistics />

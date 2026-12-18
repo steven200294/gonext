@@ -32,7 +32,7 @@ interface SolutionsGridProps {
   secteursData?: SecteursData | null
 }
 
-const convertWordPressUrlToNext = (url?: string): string | null => {
+const convertLegacyUrlToNext = (url?: string): string | null => {
   if (!url || url === '#' || url === '') return null
   if (url.startsWith('/') && !url.includes('http')) return url
   try {
@@ -72,37 +72,37 @@ export default function SolutionsGrid({ secteursData }: SolutionsGridProps) {
       icon: 'bx-buildings',
       title: secteursData?.secteur1_title || 'Sécurité des entreprises & bureaux',
       description: secteursData?.secteur1_text || 'Protection complète pour vos espaces professionnels',
-      link: convertWordPressUrlToNext(secteursData?.box_1_liens),
+      link: convertLegacyUrlToNext(secteursData?.box_1_liens),
     },
     {
       icon: 'bx-package',
       title: secteursData?.secteur2_title || 'Sécurité des entrepôts',
       description: secteursData?.secteur2_text || 'Surveillance renforcée pour vos stocks et marchandises',
-      link: convertWordPressUrlToNext(secteursData?.box_2_liens),
+      link: convertLegacyUrlToNext(secteursData?.box_2_liens),
     },
     {
       icon: 'bx-store',
       title: secteursData?.secteur3_title || 'Sécurité des commerces',
       description: secteursData?.secteur3_text || 'Solutions adaptées à votre point de vente',
-      link: convertWordPressUrlToNext(secteursData?.box_3_liens),
+      link: convertLegacyUrlToNext(secteursData?.box_3_liens),
     },
     {
       icon: 'bx-plus-medical',
       title: secteursData?.secteur4_title || 'Sécurité des pharmacies',
       description: secteursData?.secteur4_text || 'Protection spécialisée pour les produits sensibles',
-      link: convertWordPressUrlToNext(secteursData?.box_4_liens),
+      link: convertLegacyUrlToNext(secteursData?.box_4_liens),
     },
     {
       icon: 'bx-home-circle',
       title: secteursData?.secteur5_title || 'Sécurité des tabacs',
       description: secteursData?.secteur5_text || 'Surveillance dédiée aux bureaux de tabac',
-      link: convertWordPressUrlToNext(secteursData?.box_5_liens),
+      link: convertLegacyUrlToNext(secteursData?.box_5_liens),
     },
     {
       icon: 'bx-home',
       title: secteursData?.secteur6_title || 'Particuliers',
       description: secteursData?.secteur6_text || 'Sécurité personnalisée pour votre domicile',
-      link: convertWordPressUrlToNext(secteursData?.box_6_liens),
+      link: convertLegacyUrlToNext(secteursData?.box_6_liens),
     },
   ]
 

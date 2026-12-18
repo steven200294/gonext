@@ -8,7 +8,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from '@/components/ui/ThemeProvider'
-import type { CatalogSection, CatalogProduct } from '@/lib/wordpress'
+import type { CatalogSection, CatalogProduct } from '@/lib/content'
 
 interface ProductsClientProps {
   sections: CatalogSection[]

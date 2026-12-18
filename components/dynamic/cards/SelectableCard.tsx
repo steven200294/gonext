@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import customLoader from '@/lib/image-loader'
 
 interface SelectableCardItem {
   title?: string
@@ -37,6 +38,7 @@ export default function SelectableCard({ item, index, isSelected, onClick }: Sel
             fill
             className="object-cover rounded-xl"
             sizes="128px"
+            loader={item.smallImage.url.startsWith('/') ? undefined : customLoader}
           />
         ) : (
           <span className={`text-xs ${isSelected ? 'text-white' : 'text-gray-400'}`}>IMG</span>

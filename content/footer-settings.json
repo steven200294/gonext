@@ -1,0 +1,97 @@
+{
+  "footer_logo": "https://gonext-security.fr/brand/gonext-security-2026-11.svg",
+  "footer_description": "Fondée en 2018 par un dirigeant présent dans la sécurité électronique depuis 2005. Basés à Aix-en-Provence, nous préparons l'étude, l'installation et le suivi de votre sécurité.",
+  "footer_certification_text": "Selon les références : certification NF&A2P ou conformité EN 50131.",
+  "footer_social_links": [
+    {
+      "social_name": "Facebook",
+      "social_url": "https://www.facebook.com/GONEXTSECURITE/"
+    },
+    {
+      "social_name": "LinkedIn",
+      "social_url": "https://fr.linkedin.com/company/gonext-security"
+    },
+    {
+      "social_name": "Instagram",
+      "social_url": "https://www.instagram.com/gonextsecurity/"
+    }
+  ],
+  "footer_services": [
+    { "service_name": "Contrôle d'accès", "service_link": "/controle-dacces" },
+    { "service_name": "Générateur de brouillard", "service_link": "/generateur-de-brouillard" },
+    { "service_name": "Portiques antivols", "service_link": "/portiques-antivols" },
+    { "service_name": "Système d'alarme", "service_link": "/alarme-intrusion" },
+    { "service_name": "Vidéoprotection", "service_link": "/installation-videosurveillance-cameras-ia" },
+    { "service_name": "Télésurveillance", "service_link": "/telesurveillance" }
+  ],
+  "footer_address_line1": "10 avenue Alfred Capus",
+  "footer_address_line2": "13090 Aix-en-Provence",
+  "footer_email": "contact@gonextsecurity.fr",
+  "footer_phone_display": "09.75.97.26.47",
+  "footer_phone_link": "tel:+33975972647",
+  "footer_hours_line1": "Lundi au jeudi : 8h00 - 19h00",
+  "footer_hours_line2": "Vendredi : 8h00 - 16h00",
+  "footer_newsletter_title": "Newsletter",
+  "footer_newsletter_description": "Restez informé de nos dernières actualités sécurité et de nos offres spéciales.",
+  "footer_newsletter_placeholder": "Votre adresse email",
+  "footer_newsletter_button": "S'abonner",
+  "footer_quick_actions": [
+    { "action_text": "Devis gratuit", "action_link": "/devis" },
+    { "action_text": "Assistance et dépannage", "action_link": "tel:+33975972647" }
+  ],
+  "footer_partners": [
+    {
+      "partner_name": "Avigilon",
+      "partner_logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-avigilon-vue-2.webp",
+      "partner_url": "https://www.avigilon.com/fr",
+      "partner_alt": "Logo Avigilon partenaire GONEXT Security"
+    },
+    {
+      "partner_name": "Sensormatic",
+      "partner_logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-sensormatic-vue-2.webp",
+      "partner_alt": "Logo de Sensormatic partenaire GONEXT Security"
+    },
+    {
+      "partner_name": "Checkpoint",
+      "partner_logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-checkpoint-vue-2.webp",
+      "partner_alt": "Logo Checkpoint"
+    },
+    {
+      "partner_name": "Ajax Systems",
+      "partner_logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-ajax-vue-3.webp",
+      "partner_alt": "AJAX"
+    },
+    {
+      "partner_name": "Dahua",
+      "partner_logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-dahua.webp",
+      "partner_alt": "Logo de Dahua"
+    },
+    {
+      "partner_name": "VESTA",
+      "partner_logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-vesta.webp",
+      "partner_alt": "Logo de la marque VESTA"
+    },
+    {
+      "partner_name": "RISCO",
+      "partner_logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-risco-group.webp",
+      "partner_alt": "RISCO"
+    },
+    {
+      "partner_name": "HID",
+      "partner_logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-hid.webp",
+      "partner_alt": "HID"
+    },
+    {
+      "partner_name": "OPTEX",
+      "partner_logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-optex.webp",
+      "partner_alt": "OPTEX"
+    }
+  ],
+  "footer_copyright": "© 2026 Gonext Security. Tous droits réservés.",
+  "footer_legal_links": [
+    { "legal_text": "Mentions légales", "legal_link": "/mentions-legales" },
+    { "legal_text": "Confidentialité", "legal_link": "/confidentialite" },
+    { "legal_text": "Plan du site", "legal_link": "/sitemap.xml" }
+  ],
+  "footer_availability_text": "Assistance selon votre contrat"
+}

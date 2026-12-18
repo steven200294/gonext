@@ -1,0 +1,40 @@
+{
+  "header_logo": "https://gonext-security.fr/brand/gonext-security-2026-11.svg",
+  "header_email": "contact@gonextsecurity.fr",
+  "header_numero": "09.75.97.26.47",
+  "header_address": "10 avenue Alfred Capus, 13090 Aix-En-Provence",
+  "menus": [
+    {
+      "menu_label": "ALARME INTRUSION",
+      "menu_link": "/alarme-intrusion"
+    },
+    {
+      "menu_label": "VIDEOSURVEILLANCE",
+      "menu_link": "/installation-videosurveillance-cameras-ia"
+    },
+    {
+      "menu_label": "INCENDIE",
+      "menu_link": "/incendie"
+    },
+    {
+      "menu_label": "PORTIQUES ANTIVOLS",
+      "menu_link": "/portiques-antivols"
+    },
+    {
+      "menu_label": "CONTRÔLE D'ACCES",
+      "menu_link": "/controle-dacces"
+    },
+    {
+      "menu_label": "SERVICES",
+      "menu_link": "/services"
+    },
+    {
+      "menu_label": "CONTACT",
+      "menu_link": "/contact"
+    },
+    {
+      "menu_label": "Blog",
+      "menu_link": "/blog"
+    }
+  ]
+}

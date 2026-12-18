@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "alarme-videosurveillance-cassis",
+    "title": "Alarme et vidéosurveillance à Cassis — Installation pour villas et résidences secondaires",
+    "metaDescription": "Installation d'alarme et de vidéosurveillance à Cassis (13260). Protection périmétrique des villas, résidences secondaires et commerces. Étude gratuite sur place.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "landing"
+  },
+  {
+    "slug": "alarme-videosurveillance-eguilles",
+    "title": "Alarme et vidéosurveillance à Éguilles — Protection périmétrique des villas et jardins",
+    "metaDescription": "Installation d'alarme et de vidéosurveillance à Éguilles (13510). Protection périmétrique des villas, grands terrains et jardins. Étude gratuite sur place.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "landing"
+  },
+  {
+    "slug": "alarme-videosurveillance-marseille",
+    "title": "Alarme et vidéosurveillance à Marseille — Sécurité des commerces, entreprises et logements",
+    "metaDescription": "Installation d'alarme et de vidéosurveillance à Marseille (13001-13016). Protection des commerces, entreprises et habitations. Étude gratuite sur place.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "landing"
+  },
+  {
+    "slug": "alarme-videosurveillance-pertuis",
+    "title": "Alarme et vidéosurveillance à Pertuis — Installateur de systèmes de sécurité dans le sud Luberon",
+    "metaDescription": "Installation d'alarme et de vidéosurveillance à Pertuis (84120). Protection des maisons, commerces et professionnels dans le sud Luberon. Étude gratuite.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "landing"
+  },
+  {
+    "slug": "alarme-intrusion",
+    "title": "Installation d’alarme intrusion pour maisons et locaux professionnelsÉtude, pose et prise en main dans les Bouches-du-Rhône",
+    "metaDescription": "Préparez votre alarme intrusion : détecteurs, armement partiel, transmission, reprise du matériel et consignes. Étude pour maison et locaux professionnels.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "installation-videosurveillance-cameras-ia",
+    "title": "Vidéosurveillance à Aix-en-Provence : protégez vos locaux 24h/24Audit Gratuit",
+    "metaDescription": "Installation de caméras de vidéosurveillance à Aix-en-Provence et Bouches-du-Rhône. GONEXT Security : matériel professionnel IP &amp; IA, devis gratuit sous 24h.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "incendie",
+    "title": "L’alerte nes’improvise pas.Votre projetcommence ici.",
+    "metaDescription": "Préparez votre projet de sécurité incendie avec GONEXT : étude des locaux, alarmes Type 4 Ajax et Neutronic, installation et maintenance. Demandez votre étude.",
+    "ogImage": "https://gonext-security.fr/media/ajax-type4/hero-og.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "portiques-antivols",
+    "title": "Portiques antivols : comparer AM, RF et RFIDProduits, protections et caisse à étudier ensemble",
+    "metaDescription": "Portiques antivols, badges et étiquettes : préparez une chaîne cohérente de la mise en rayon à la caisse. Étude AM, RF et RFID adaptée aux produits du magasin.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "controle-dacces",
+    "title": "Contrôle d'accès à Aix-en-ProvenceSécurisez et maîtrisez vos entrées",
+    "metaDescription": "Contrôle d&#x27;accès pour entreprises à Aix-en-Provence. GONEXT Security installe badges, claviers, biométrie et interphonie vidéo dans les Bouches-du-Rhône. Devis gratuit 24h.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "services",
+    "title": "Nos Services de Sécurité ÉlectroniqueÀ Aix-en-Provence et dans les Bouches-du-Rhône",
+    "metaDescription": "Audit gratuit, installation, maintenance, dépannage 24h/7j, télésurveillance APSAD, vidéoprotection IA. L&#x27;expertise GONEXT Security au service de votre tranquillité.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "securite-des-pharmacies",
+    "title": "Une officine accueillante. Des zones sensibles protégées.",
+    "metaDescription": "Portiques, vidéo, alarme, accès à la réserve et brouillard : une protection adaptée à votre pharmacie, pendant l’ouverture et après fermeture.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "portique-antivol-magasin",
+    "title": "Devis portique antivol pour votre magasin",
+    "metaDescription": "Demandez votre devis de portique antivol pour magasin : antennes AM ou RF, badges, pose et essais. GONEXT Security à Aix, Marseille et dans les Bouches-du-Rhône.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "securisation-entrepots",
+    "title": "Vos stocks sont précieux. Protégeons leurs accès.",
+    "metaDescription": "Protégez accès, quais et stocks : alarme, vidéosurveillance, contrôle d’accès et télésurveillance pour entrepôts à Aix, Marseille et en PACA.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "securite-des-entreprises-et-des-bureaux",
+    "title": "Solutions de sécurité professionnellespour entreprises et espaces de travail",
+    "metaDescription": "Alarme, vidéo, contrôle d’accès et télésurveillance pour vos bureaux et locaux professionnels. Étude adaptée à votre site à Aix, Marseille et en PACA.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "securite-des-commerces",
+    "title": "Solutions de sécurité électroniquepour vos commerces",
+    "metaDescription": "Magasin ouvert : portiques, étiquettes et vidéo. Magasin fermé : alarme, télésurveillance et brouillard. Étude de sécurité pour votre commerce en PACA.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "securite-des-tabacs",
+    "title": "Sécurité des tabacs et commerces sensibles. Coordonner les protections du point de vente.",
+    "metaDescription": "Préparez une protection adaptée aux entrées, à la caisse, aux réserves et aux horaires de votre commerce. Le projet associe équipements et procédures d’exploitation.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "securite-des-particuliers",
+    "title": "Sécurité de la maison et de la villa. Une protection pensée pour votre quotidien.",
+    "metaDescription": "Alarme, vidéo et accès : chaque équipement doit répondre à un usage de votre maison. GONEXT vous accompagne de l’étude des lieux à la prise en main.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "generateur-de-brouillard",
+    "title": "Stoppez un cambriolage en 10 secondesRéduire la visibilité pour gêner l’intrusion",
+    "metaDescription": "Générateur de brouillard anti-intrusion : étude des volumes, intégration à l’alarme, installation et essais. Une protection complémentaire avec GONEXT.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "telesurveillance",
+    "title": "Télésurveillance et traitement des alertes. Préparer une chaîne de traitement claire.",
+    "metaDescription": "Une alerte doit atteindre le bon interlocuteur et déclencher les consignes prévues. Étudiez la transmission, les contacts et le périmètre du service avant le raccordement.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  },
+  {
+    "slug": "securite-villes",
+    "title": "La sécurité de votre bâtiment, dans votre ville",
+    "metaDescription": "Préparez votre projet de sécurité par commune ou quartier : alarme, vidéosurveillance, portiques antivol et contrôle d’accès avec GONEXT Security.",
+    "ogImage": "https://gonext-security.fr/og-image-2026-11.jpg",
+    "template_type": "dynamic"
+  }
+]

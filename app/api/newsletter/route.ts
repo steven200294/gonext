@@ -1,8 +1,3 @@
-/**
- * app/api/newsletter/route.ts
- * API Route pour l'inscription à la newsletter.
- */
-
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(request: NextRequest) {
@@ -19,28 +14,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Adresse email invalide.' }, { status: 400 })
     }
 
-    const WP_API = process.env.WP_API_URL || 'http://gonext-api.local'
-
-    // Méthode 1 : endpoint WordPress custom
-    try {
-      const wpRes = await fetch(`${WP_API}/wp-json/gonext/v1/newsletter`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-        signal: AbortSignal.timeout(6000),
-      })
-
-      if (wpRes.ok) {
-        return NextResponse.json(
-          { message: 'Inscription confirmée ! Merci de votre confiance.' },
-          { status: 200 }
-        )
-      }
-    } catch {
-      // WP indisponible
-    }
-
-    // Méthode 2 : MailChimp / Brevo via env variables (optionnel)
     const MAILCHIMP_API_KEY = process.env.MAILCHIMP_API_KEY
     const MAILCHIMP_LIST_ID = process.env.MAILCHIMP_LIST_ID
     const MAILCHIMP_DC = process.env.MAILCHIMP_DC
@@ -61,7 +34,6 @@ export async function POST(request: NextRequest) {
         )
 
         if (mcRes.ok || mcRes.status === 400) {
-          // 400 peut signifier "déjà inscrit" chez Mailchimp
           return NextResponse.json(
             { message: 'Inscription confirmée ! Merci de votre confiance.' },
             { status: 200 }
@@ -72,7 +44,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Fallback : log
     console.log('[Newsletter] Nouvelle inscription:', email, new Date().toISOString())
 
     return NextResponse.json(

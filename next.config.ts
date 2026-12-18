@@ -1,14 +1,8 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  // Images WordPress autorisées
   images: {
     remotePatterns: [
-      {
-        protocol: 'http',
-        hostname: 'gonext-api.local',
-        pathname: '/**',
-      },
       {
         protocol: 'https',
         hostname: '*.gonext.fr',
@@ -17,12 +11,6 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'gonext.fr',
-        pathname: '/**',
-      },
-      // Fallback pour les images WordPress uploadées
-      {
-        protocol: 'https',
-        hostname: '*.wp.com',
         pathname: '/**',
       },
       {
@@ -42,7 +30,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'yellow-dragonfly-691074.hostingersite.com',
+        hostname: 'os.gonext-securite.fr',
         pathname: '/**',
       },
     ],
@@ -78,9 +66,9 @@ const nextConfig: NextConfig = {
               "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.xeko.ai https://www.googletagmanager.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com",
               "style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com",
-              "img-src 'self' data: blob: http://gonext-api.local https://*.gonext.fr https://gonext.fr https://*.wp.com https://gonext-security.fr https://*.gonext-security.fr https://www.gonext-security.fr https://yellow-dragonfly-691074.hostingersite.com",
+              "img-src 'self' data: blob: https://*.gonext.fr https://gonext.fr https://gonext-security.fr https://*.gonext-security.fr https://www.gonext-security.fr https://os.gonext-securite.fr",
               "font-src 'self' data: https://fonts.gstatic.com https://unpkg.com",
-              "connect-src 'self' http://gonext-api.local https://*.gonext.fr https://gonext.fr https://gonext-security.fr https://*.gonext-security.fr https://yellow-dragonfly-691074.hostingersite.com https://assistant.xeko.ai https://www.google-analytics.com https://www.googletagmanager.com",
+              "connect-src 'self' https://*.gonext.fr https://gonext.fr https://gonext-security.fr https://*.gonext-security.fr https://os.gonext-securite.fr https://assistant.xeko.ai https://www.google-analytics.com https://www.googletagmanager.com",
               "frame-src 'self' https://assistant.xeko.ai",
               "object-src 'none'",
               "base-uri 'self'",
@@ -120,6 +108,63 @@ const nextConfig: NextConfig = {
         source: '/brochure',
         destination: '/brochure-gonext.pdf',
         permanent: false,
+      },
+      // Redirections SEO — anciennes landing pages /lp/ vers nouvelles URL
+      {
+        source: '/lp/cassis',
+        destination: '/alarme-videosurveillance-cassis',
+        permanent: true,
+      },
+      {
+        source: '/lp/eguilles',
+        destination: '/alarme-videosurveillance-eguilles',
+        permanent: true,
+      },
+      {
+        source: '/lp/marseille',
+        destination: '/alarme-videosurveillance-marseille',
+        permanent: true,
+      },
+      {
+        source: '/lp/pertuis',
+        destination: '/alarme-videosurveillance-pertuis',
+        permanent: true,
+      },
+      // Redirections SEO — anciennes images vers nouveaux noms optimisés
+      {
+        source: '/logo.png',
+        destination: '/images/logo-gonext-security.png',
+        permanent: true,
+      },
+      {
+        source: '/og-image.jpg',
+        destination: '/images/gonext-security-expert-protection-electronique.jpg',
+        permanent: true,
+      },
+      {
+        source: '/IMG/Image1.jpg',
+        destination: '/images/expertise-securite-electronique-aix-en-provence.jpg',
+        permanent: true,
+      },
+      {
+        source: '/IMG/Image2.jpg',
+        destination: '/images/installateur-alarme-videosurveillance-gonext-security.jpg',
+        permanent: true,
+      },
+      {
+        source: '/IMG/image3.png',
+        destination: '/images/systeme-securite-professionnel-gonext.png',
+        permanent: true,
+      },
+      {
+        source: '/IMG/image4.png',
+        destination: '/images/installation-alarme-commerce-entreprise.png',
+        permanent: true,
+      },
+      {
+        source: '/IMG/image5.jpg',
+        destination: '/images/protection-electronique-bouches-du-rhone.jpg',
+        permanent: true,
       },
     ]
   },

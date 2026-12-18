@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getDynamicPage, getAllPageSlugs, getCatalog } from '@/lib/wordpress'
+import { getDynamicPage, getAllPageSlugs, getCatalog } from '@/lib/content'
 import DynamicPage from '@/components/dynamic/DynamicPage'
+import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs'
 
-// Force dynamic rendering (WordPress API may not be available at build time)
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 // ============================================================
-// SEO — Métadonnées dynamiques par page WordPress
+// SEO — Métadonnées dynamiques par page
 // ============================================================
 export async function generateMetadata({
   params,
@@ -15,43 +15,48 @@ export async function generateMetadata({
   params: Promise<{ slug: string[] }>
 }): Promise<Metadata> {
   const { slug: slugSegments } = await params
-  // Extraire le dernier segment comme slug WordPress
   const slug = slugSegments[slugSegments.length - 1]
   const fullPath = slugSegments.join('/')
   const page = await getDynamicPage(slug)
 
   if (!page) return { title: 'Page introuvable' }
 
-  const yoast = page.yoast_head_json
+  const pageSeo = page.seo
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gonext-security.fr'
-  const title = yoast?.title || page.title?.rendered || slug
+  const title = pageSeo?.title || page.title?.rendered || slug
 
   return {
     title,
-    description: yoast?.description,
+    description: pageSeo?.description,
     openGraph: {
-      title: yoast?.og_title || title,
-      description: yoast?.og_description,
-      images: yoast?.og_image?.[0]?.url
-        ? [{ url: yoast.og_image[0].url }]
-        : undefined,
+      title: pageSeo?.og_title || title,
+      description: pageSeo?.og_description,
+      url: `${siteUrl}/${fullPath}`,
+      type: 'website',
+      images: pageSeo?.og_image?.[0]?.url
+        ? [{ url: pageSeo.og_image[0].url }]
+        : [{
+            url: `${siteUrl}/images/gonext-security-expert-protection-electronique.jpg`,
+            width: 1200,
+            height: 630,
+            alt: String(title),
+          }],
     },
     alternates: {
-      canonical: yoast?.canonical || `${siteUrl}/${fullPath}`,
+      canonical: pageSeo?.canonical || `${siteUrl}/${fullPath}`,
     },
   }
 }
 
 // ============================================================
-// Page dynamique WordPress — Server Component
+// Page dynamique — Server Component
 // ============================================================
-export default async function WordPressPage({
+export default async function DynamicPageRoute({
   params,
 }: {
   params: Promise<{ slug: string[] }>
 }) {
   const { slug: slugSegments } = await params
-  // Extraire le dernier segment comme slug WordPress
   const slug = slugSegments[slugSegments.length - 1]
   const fullPath = slugSegments.join('/')
   const [page, catalog] = await Promise.all([getDynamicPage(slug), getCatalog()])
@@ -74,7 +79,7 @@ export default async function WordPressPage({
     '@type': 'WebPage',
     name: page.title?.rendered,
     url: `${siteUrl}/${fullPath}`,
-    description: page.yoast_head_json?.description,
+    description: page.seo?.description,
     publisher: {
       '@type': 'Organization',
       name: 'GONEXT Security',
@@ -82,11 +87,28 @@ export default async function WordPressPage({
     },
   }
 
+  const pageTitle = (page.title?.rendered || slug).replace(/<[^>]*>/g, '')
+  const breadcrumbItems = [{ name: 'Accueil', url: '/' }]
+  if (slugSegments.length > 1) {
+    for (let i = 0; i < slugSegments.length - 1; i++) {
+      breadcrumbItems.push({
+        name: slugSegments[i].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+        url: '/' + slugSegments.slice(0, i + 1).join('/'),
+      })
+    }
+  }
+  breadcrumbItems.push({ name: pageTitle, url: `/${fullPath}` })
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbItems)
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <DynamicPage pageData={page} slug={slug} catalogSections={catalogSections} />
     </>

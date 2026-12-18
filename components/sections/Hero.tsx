@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
+import customLoader from '@/lib/image-loader'
 
 interface HeroProps {
   titre?: string | null
@@ -57,11 +58,12 @@ export default function Hero({
         <>
           <Image
             src={imageFond}
-            alt="Hero background"
+            alt="Sécurité électronique GONEXT Security - Alarme vidéosurveillance Aix-en-Provence"
             fill
             priority
             className="object-cover opacity-60"
             sizes="100vw"
+            loader={imageFond.startsWith('/') ? undefined : customLoader}
           />
           <div
             className="absolute inset-0"

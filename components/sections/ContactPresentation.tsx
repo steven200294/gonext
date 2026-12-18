@@ -21,8 +21,6 @@ interface ContactPresentationProps {
   contactData?: ContactData | null
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://gonext-api.local/wp-json'
-
 export default function ContactPresentation({ contactData }: ContactPresentationProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
@@ -32,22 +30,25 @@ export default function ContactPresentation({ contactData }: ContactPresentation
     setIsSubmitting(true)
 
     const fd = new FormData(e.currentTarget)
+    const need = (fd.get('need') as string) || 'Demande de rappel'
 
     try {
-      const res = await fetch(`${API_BASE_URL}/gonext/v1/leads`, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: fd.get('name'),
-          phone: fd.get('phone'),
-          email: fd.get('email'),
-          need: fd.get('need') || '',
+          nom: fd.get('name') as string,
+          prenom: '-',
+          email: fd.get('email') as string,
+          telephone: fd.get('phone') as string,
+          sujet: need,
+          message: `Demande de rappel — Besoin : ${need}`,
         }),
       })
 
       const data = await res.json()
       if (!res.ok) {
-        alert(data?.message || "Erreur lors de l'envoi")
+        alert(data?.error || "Erreur lors de l'envoi")
         return
       }
 

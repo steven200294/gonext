@@ -9,6 +9,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import customLoader from '@/lib/image-loader'
 import { motion } from 'framer-motion'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -240,18 +241,7 @@ export default function Footer({ data }: FooterProps) {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            {d.footer_logo ? (
-              <div className="relative w-40 h-14 mb-6">
-                <Image src={d.footer_logo} alt="Gonext Security" fill className="object-contain" />
-              </div>
-            ) : (
-              <div className="mb-6">
-                <span className="text-2xl font-black text-orange-500">
-                  GO<span className="text-white">NEXT</span>
-                </span>
-                <span className="text-xs text-gray-400 ml-2 uppercase tracking-widest">Security</span>
-              </div>
-            )}
+            <Image src="/images/logo-gonext-security.png" alt="Logo GONEXT Security - Expert sécurité électronique Aix-en-Provence" width={180} height={56} className="h-14 w-auto mb-6" />
 
             <p className="text-gray-300 mb-6 text-base leading-relaxed">
               {d.footer_description}
@@ -529,19 +519,25 @@ export default function Footer({ data }: FooterProps) {
                         className="w-full h-full flex items-center justify-center"
                         aria-label={partner.partner_alt ?? partner.partner_name ?? 'Partenaire'}
                       >
-                        <img
+                        <Image
                           src={partner.partner_logo}
                           alt={partner.partner_alt ?? partner.partner_name ?? 'Partenaire'}
+                          width={160}
+                          height={80}
                           className="max-w-full max-h-20 object-contain"
                           loading="lazy"
+                          loader={partner.partner_logo.startsWith('/') ? undefined : customLoader}
                         />
                       </a>
                     ) : (
-                      <img
+                      <Image
                         src={partner.partner_logo}
                         alt={partner.partner_alt ?? partner.partner_name ?? 'Partenaire'}
+                        width={160}
+                        height={80}
                         className="max-w-full max-h-20 object-contain"
                         loading="lazy"
+                        loader={partner.partner_logo.startsWith('/') ? undefined : customLoader}
                       />
                     )}
                   </motion.div>

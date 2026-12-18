@@ -8,6 +8,18 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${process.env.NEXT_PUBLIC_SITE_URL}/contact`,
   },
+  openGraph: {
+    title: 'Contact — Devis gratuit sécurité électronique | GONEXT Security',
+    description: "Contactez GONEXT Security pour un audit gratuit et un devis personnalisé. Réponse sous 24h.",
+    url: `${process.env.NEXT_PUBLIC_SITE_URL}/contact`,
+    type: 'website',
+    images: [{
+      url: `${process.env.NEXT_PUBLIC_SITE_URL}/images/gonext-security-expert-protection-electronique.jpg`,
+      width: 1200,
+      height: 630,
+      alt: 'Contact GONEXT Security',
+    }],
+  },
 }
 
 export default function ContactPage() {

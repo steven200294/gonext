@@ -12,7 +12,7 @@ interface Post {
   title: { rendered: string }
   excerpt?: { rendered: string }
   content?: { rendered: string }
-  _embedded?: { 'wp:featuredmedia'?: Array<{ source_url: string; alt_text?: string }> }
+  _embedded?: { featuredMedia?: Array<{ source_url: string; alt_text?: string }> }
   featured_media_url?: string
 }
 
@@ -52,8 +52,8 @@ const fallbackPosts: Post[] = [
 ]
 
 function getPostImage(post: Post): string | null {
-  if (post._embedded?.['wp:featuredmedia']?.[0]?.source_url) {
-    return post._embedded['wp:featuredmedia'][0].source_url
+  if (post._embedded?.featuredMedia?.[0]?.source_url) {
+    return post._embedded.featuredMedia[0].source_url
   }
   if (post.featured_media_url) {
     return post.featured_media_url

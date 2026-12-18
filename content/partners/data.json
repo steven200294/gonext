@@ -1,0 +1,70 @@
+{
+  "partners": [
+    {
+      "name": "Sensormatic",
+      "logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-sensormatic-partenaires.webp",
+      "url": "https://www.sensormatic.com/",
+      "alt": "Logo Sensormatic"
+    },
+    {
+      "name": "Ajax Systems",
+      "logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-ajax-partenaires.webp",
+      "url": "https://ajax.systems/fr/",
+      "alt": "Logo Ajax"
+    },
+    {
+      "name": "Avigilon",
+      "logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-avigilon-vue-2.webp",
+      "url": "https://www.avigilon.com/fr",
+      "alt": "Logo Avigilon partenaire GONEXT Security"
+    },
+    {
+      "name": "Sensormatic",
+      "logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-sensormatic-vue-2.webp",
+      "url": "https://www.sensormatic.com/",
+      "alt": "Logo de Sensormatic partenaire GONEXT Security"
+    },
+    {
+      "name": "Checkpoint",
+      "logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-checkpoint-vue-2.webp",
+      "url": "",
+      "alt": "Logo Checkpoint"
+    },
+    {
+      "name": "Ajax Systems",
+      "logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-ajax-vue-3.webp",
+      "url": "https://ajax.systems/fr/",
+      "alt": "AJAX"
+    },
+    {
+      "name": "Dahua",
+      "logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-dahua.webp",
+      "url": "",
+      "alt": "Logo de Dahua"
+    },
+    {
+      "name": "VESTA",
+      "logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-vesta.webp",
+      "url": "",
+      "alt": "Logo de la marque VESTA"
+    },
+    {
+      "name": "RISCO",
+      "logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-risco-group.webp",
+      "url": "",
+      "alt": "RISCO"
+    },
+    {
+      "name": "HID",
+      "logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-hid.webp",
+      "url": "",
+      "alt": "HID"
+    },
+    {
+      "name": "OPTEX",
+      "logo": "https://os.gonext-securite.fr/storage/v1/object/public/cms-media/00000000-0000-0000-0000-000000000001/seo-20261103/logo-optex.webp",
+      "url": "",
+      "alt": "OPTEX"
+    }
+  ]
+}

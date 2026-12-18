@@ -151,8 +151,8 @@ export default function About({ aboutData }: AboutProps) {
                       data-aos-delay="200"
                     >
                       <img
-                        src={aboutData?.image1 || '/IMG/Image1.jpg'}
-                        alt="Expertise GONEXT Security"
+                        src={aboutData?.image1 || '/images/expertise-securite-electronique-aix-en-provence.jpg'}
+                        alt="Expertise en sécurité électronique à Aix-en-Provence - GONEXT Security"
                         className={`w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110 brightness-110 group-hover:brightness-125`}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -169,8 +169,8 @@ export default function About({ aboutData }: AboutProps) {
                       data-aos-delay="400"
                     >
                       <img
-                        src={aboutData?.image2 || '/IMG/Image2.jpg'}
-                        alt="Confiance client GONEXT Security"
+                        src={aboutData?.image2 || '/images/installateur-alarme-videosurveillance-gonext-security.jpg'}
+                        alt="Installateur alarme et vidéosurveillance à Aix-en-Provence - GONEXT Security"
                         className={`w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110 brightness-110 group-hover:brightness-125`}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">

@@ -8,7 +8,6 @@
  */
 
 import React, { useState, useEffect, useRef, useCallback } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -16,12 +15,12 @@ import { useTheme } from '@/components/ui/ThemeProvider'
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
-interface WPMenuItem {
+interface MenuItem {
   id: number
   title: string
   url: string
   slug?: string
-  children?: WPMenuItem[]
+  children?: MenuItem[]
 }
 
 interface MegaMenuGroup {
@@ -37,7 +36,7 @@ interface MegaMenuItem {
   menu_link?: string
   // ACF peut retourner false au lieu d'un tableau vide
   dropdown_groups?: MegaMenuGroup[] | false | null
-  // CTA buttons from WordPress ACF
+  // CTA buttons from header settings
   titre_button?: string
   button_de_menu?: string
   titre_button_2?: string
@@ -45,7 +44,7 @@ interface MegaMenuItem {
 }
 
 interface HeaderProps {
-  menus?: WPMenuItem[]
+  menus?: MenuItem[]
   megaMenus?: MegaMenuItem[]
   contactEmail?: string
   contactAddress?: string
@@ -973,7 +972,7 @@ export default function Header({
       const button2Url = String(menu.button_de_menu_2 ?? '')
 
       const isValid = (url: string, title: string) => {
-        if (!title || !url || url === '#' || url === 'http://gonext-api.local' || url === 'http://gonext-api.local/') return false
+        if (!title || !url || url === '#') return false
         return url.includes('/') && url.split('/').filter(Boolean).length > 1
       }
 
@@ -987,7 +986,7 @@ export default function Header({
     [megaMenus]
   )
 
-  const logoSrc = logo || '/logo.png'
+  const logoSrc = logo || '/images/logo-gonext-security.png'
 
   return (
     <>
@@ -1016,13 +1015,12 @@ export default function Header({
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/">
-                <Image
+                <img
                   src={logoSrc}
                   alt="Gonext Security"
                   width={160}
                   height={80}
                   className="h-20 w-auto"
-                  priority
                 />
               </Link>
             </div>

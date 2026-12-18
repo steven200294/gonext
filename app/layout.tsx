@@ -4,7 +4,7 @@ import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { ThemeProvider } from '@/components/ui/ThemeProvider'
-import { getHeaderSettings, getFooterSettings } from '@/lib/wordpress'
+import { getHeaderSettings, getFooterSettings } from '@/lib/content'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -57,10 +57,10 @@ export const metadata: Metadata = {
       "Alarme, vidéosurveillance, brouillard anti-intrusion, portiques antivols et contrôle d'accès.",
     images: [
       {
-        url: `${siteUrl}/og-image.jpg`,
+        url: `${siteUrl}/images/gonext-security-expert-protection-electronique.jpg`,
         width: 1200,
         height: 630,
-        alt: 'GONEXT Security',
+        alt: 'GONEXT Security - Expert en protection électronique à Aix-en-Provence',
       },
     ],
   },
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     title: 'GONEXT Security — Expert en protection électronique',
     description:
       "Alarme, vidéosurveillance, brouillard anti-intrusion, portiques antivols et contrôle d'accès.",
-    images: [`${siteUrl}/og-image.jpg`],
+    images: [`${siteUrl}/images/gonext-security-expert-protection-electronique.jpg`],
   },
   alternates: {
     canonical: siteUrl,
@@ -101,8 +101,8 @@ export default async function RootLayout({
               name: 'GONEXT Security',
               alternateName: 'Gonext Security',
               url: siteUrl,
-              logo: `${siteUrl}/logo.png`,
-              image: `${siteUrl}/og-image.jpg`,
+              logo: `${siteUrl}/images/logo-gonext-security.png`,
+              image: `${siteUrl}/images/gonext-security-expert-protection-electronique.jpg`,
               description:
                 "Expert en sécurité électronique à Aix-en-Provence. Alarme, vidéosurveillance, brouillard anti-intrusion, portiques antivols et contrôle d'accès.",
               telephone: '+33975972647',
@@ -174,8 +174,16 @@ export default async function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content="#F28400" />
 
-        {/* Boxicons (icons) */}
-        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+        {/* Boxicons (icons) — chargement non-bloquant */}
+        <link rel="preload" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" as="style" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css';document.head.appendChild(l)})()`,
+          }}
+        />
+        <noscript>
+          <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+        </noscript>
 
 
         {/* Xeko AI Chatbot */}

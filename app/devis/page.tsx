@@ -15,6 +15,13 @@ export const metadata: Metadata = {
     description:
       "Simulez votre devis de sécurité en ligne gratuitement. Réponse personnalisée sous 24h.",
     url: `${siteUrl}/devis`,
+    type: 'website',
+    images: [{
+      url: `${siteUrl}/images/gonext-security-expert-protection-electronique.jpg`,
+      width: 1200,
+      height: 630,
+      alt: 'Devis en ligne - GONEXT Security',
+    }],
   },
 }
 
